@@ -21,13 +21,11 @@ export type Sort = "new" | "popular";
 
 export const PAGE = 40;
 
-export function publicUrl(path: string) { return "/mock/" + path; }
+export function publicUrl(path: string) {
+  return supabase.storage.from("stickers").getPublicUrl(path).data.publicUrl;
+}
 
-const files = ["unga-vaai-uruttu.png","manda-batharam.jpg","hello-dubai.jpg","shock-aayitten.jpg","serious-thoughts.jpg","padupavi.jpg"];
-const names = ["Unga Vaai Unga Uruttu","Manda Batharam","Hello? Dubai-ah?","Naa Apdiye Shock Aayitten","Serious Thoughts","Padupavi"];
-export const MOCK: Sticker[] = Array.from({length: 12}, (_, i) => ({ id: (i*37).toString(16).padStart(2,"0")+"x"+i, user_id:"u", author_name: i%3? "Mithun":"Sticker Brains", title: names[i%6], tags:["reaction"], image_path: files[i%6], locked: i%4===1, riddle: i%4===1?"What has a head and a tail but no body?":null, hint:"You flip it.", options: i%4===1?["Coin","Snake","Kite","Arrow"]:null, downloads: (i*17)%90, hidden:false, created_at: new Date().toISOString() }));
-export async function listStickers(_o: any) { return MOCK; }
-async function _unused(opts: {
+export async function listStickers(opts: {
   filter: Filter;
   sort: Sort;
   search: string;

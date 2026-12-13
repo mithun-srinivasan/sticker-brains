@@ -33,7 +33,7 @@ export default function App() {
   const [more, setMore] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [open, setOpen] = useState<Sticker | null>(null); useEffect(() => { if (location.hash === "#d") import("./lib/api").then(m => setOpen(m.MOCK[1])); if (location.hash === "#p") setPosting(true); }, []);
+  const [open, setOpen] = useState<Sticker | null>(null);
   const [posting, setPosting] = useState(false);
 
   const load = useCallback(
