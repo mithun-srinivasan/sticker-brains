@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { Icon } from "./Kolam";
 
 export function Modal({ label, onClose, children, wide }: {
   label: string;
@@ -20,7 +21,7 @@ export function Modal({ label, onClose, children, wide }: {
       onClick={(e) => e.target === ref.current && onClose()}
     >
       <div className="sheet">
-        <button className="close" onClick={onClose} aria-label="Close">×</button>
+        <button className="close" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
         {children}
       </div>
     </dialog>

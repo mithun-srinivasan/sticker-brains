@@ -10,6 +10,8 @@ function read(): Record<string, string> {
   }
 }
 
+export const allSolved = () => read();
+
 export const solvedAnswer = (id: string) => read()[id];
 
 export function rememberSolved(id: string, answer: string) {

@@ -1,46 +1,63 @@
-import { publicUrl, type Sticker } from "../lib/api";
+import { useEffect, useState } from "react";
+import { publicUrl, unlock, type Sticker } from "../lib/api";
+import { Icon, KolamRing } from "./Kolam";
 
-// A few fixed tilts so the mat looks hand-placed but stays the same on every load.
-const tilts = [-3, 2, -1.5, 3.5, -2.5, 1, -4, 2.5];
-const tiltFor = (id: string) => tilts[parseInt(id.slice(0, 2), 16) % tilts.length];
-
-export function Gallery({ items, loading, empty, onOpen, onPost }: {
+export function Gallery({ items, loading, empty, kept, onOpen, onPost }: {
   items: Sticker[];
   loading: boolean;
   empty: string;
+  kept: Set<string>;
   onOpen: (s: Sticker) => void;
   onPost: () => void;
 }) {
   if (!loading && items.length === 0) {
     return (
       <div className="empty">
+        <KolamRing closed={false} />
         <p>{empty}</p>
-        <button className="btn btn-sun" onClick={onPost}>Post a sticker</button>
+        <button className="btn btn-sun" onClick={onPost}><Icon name="plus" />Post a sticker</button>
       </div>
     );
   }
 
   return (
     <ul className="gallery" aria-busy={loading}>
-      {items.map((s) => (
-        <li key={s.id}>
-          <button
-            className={`tile${s.locked ? " tile-locked" : ""}`}
-            style={{ "--tilt": `${tiltFor(s.id)}deg` } as React.CSSProperties}
-            onClick={() => onOpen(s)}
-          >
-            <span className="die">
-              <img src={publicUrl(s.image_path)} alt="" loading="lazy" />
-              {s.locked && <span className="lock-tag">Solve to unlock</span>}
-            </span>
-            <span className="tile-title">{s.title}</span>
-            <span className="tile-meta">
-              by {s.author_name}, {s.downloads} {s.downloads === 1 ? "download" : "downloads"}
-            </span>
-          </button>
-        </li>
-      ))}
+      {items.map((s) => {
+        const isKept = kept.has(s.id);
+        return (
+          <li key={s.id}>
+            <button
+              className={`tile${s.locked && !isKept ? " tile-locked" : ""}${isKept ? " tile-kept" : ""}`}
+              onClick={() => onOpen(s)}
+              aria-label={`${s.title}${s.locked && !isKept ? ", riddle locked" : ""}${isKept ? ", kept" : ""}`}
+            >
+              <span className="cell">
+                <Art sticker={s} kept={isKept} />
+                {(s.locked || isKept) && <KolamRing closed={isKept} />}
+                {s.locked && !isKept && <span className="badge"><Icon name="lock" />Riddle</span>}
+                {isKept && <span className="badge badge-kept"><Icon name="kept" />Kept</span>}
+              </span>
+              <span className="tile-title">{s.title}</span>
+              <span className="tile-meta">{s.author_name} · {s.downloads} {s.downloads === 1 ? "download" : "downloads"}</span>
+            </button>
+          </li>
+        );
+      })}
       {loading && Array.from({ length: 8 }, (_, i) => <li key={`sk${i}`} className="ghost" aria-hidden />)}
     </ul>
   );
+}
+
+// Kept riddle stickers show the real image, not the blurred preview.
+const real = new Map<string, Promise<string | undefined>>();
+function Art({ sticker, kept }: { sticker: Sticker; kept: boolean }) {
+  const [src, setSrc] = useState(publicUrl(sticker.image_path));
+  useEffect(() => {
+    if (!kept || !sticker.locked) return;
+    if (!real.has(sticker.id)) real.set(sticker.id, unlock(sticker.id).then((r) => r.url).catch(() => undefined));
+    let live = true;
+    real.get(sticker.id)!.then((u) => live && u && setSrc(u));
+    return () => { live = false; };
+  }, [kept, sticker]);
+  return <img src={src} alt="" loading="lazy" />;
 }

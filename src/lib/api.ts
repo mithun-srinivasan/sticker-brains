@@ -16,7 +16,7 @@ export type Sticker = {
   created_at: string;
 };
 
-export type Filter = "all" | "free" | "riddles" | "mine";
+export type Filter = "all" | "free" | "riddles" | "kept" | "mine";
 export type Sort = "new" | "popular";
 
 export const PAGE = 40;
@@ -32,7 +32,10 @@ export async function listStickers(opts: {
   userId?: string;
   page: number;
 }) {
-  let q = supabase.from("stickers").select("*");
+  // Collection rows are only visible to their owner, so an inner join keeps just yours.
+  let q = opts.filter === "kept"
+    ? supabase.from("stickers").select("*, collection!inner(user_id)")
+    : supabase.from("stickers").select("*");
   if (opts.filter === "free") q = q.eq("locked", false);
   if (opts.filter === "riddles") q = q.eq("locked", true);
   if (opts.filter === "mine" && opts.userId) q = q.eq("user_id", opts.userId);
@@ -53,7 +56,23 @@ export async function getSticker(id: string) {
   return data as Sticker | null;
 }
 
-export async function unlock(id: string, guess: string): Promise<{ correct: boolean; url?: string }> {
+export async function keptIds(): Promise<Set<string>> {
+  const { data } = await supabase.from("collection").select("sticker_id");
+  return new Set((data ?? []).map((r) => r.sticker_id as string));
+}
+
+export async function keep(id: string) {
+  const { error } = await supabase.from("collection").insert({ sticker_id: id });
+  if (error && error.code !== "23505") throw new Error("Couldn't keep that sticker. Try again.");
+}
+
+export async function unkeep(id: string) {
+  const { error } = await supabase.from("collection").delete().eq("sticker_id", id);
+  if (error) throw new Error("Couldn't remove that sticker. Try again.");
+}
+
+// guess omitted = "I already kept this one", which the server checks against your collection.
+export async function unlock(id: string, guess?: string): Promise<{ correct: boolean; url?: string; kept?: boolean }> {
   const { data, error } = await supabase.functions.invoke("unlock", { body: { id, guess } });
   if (error) throw new Error("Couldn't check that answer. Try again in a moment.");
   return data;

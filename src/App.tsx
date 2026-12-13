@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
-import { getSticker, listStickers, PAGE, type Filter, type Sort, type Sticker } from "./lib/api";
+import { getSticker, keptIds, listStickers, PAGE, unlock, type Filter, type Sort, type Sticker } from "./lib/api";
 import { signIn, signOut, useUser } from "./lib/auth";
 import { configured } from "./lib/supabase";
 import { Gallery } from "./components/Gallery";
 import { StickerDialog } from "./components/StickerDialog";
 import { PostDialog } from "./components/PostDialog";
+import { Icon, Knot } from "./components/Kolam";
+import { allSolved } from "./lib/solved";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "free", label: "Free" },
-  { id: "riddles", label: "Riddle-locked" },
-  { id: "mine", label: "My stickers" },
+  { id: "riddles", label: "Riddles" },
+  { id: "kept", label: "Kept" },
+  { id: "mine", label: "Posted by me" },
 ];
 
 function useDebounced<T>(value: T, ms: number) {
@@ -35,6 +38,25 @@ export default function App() {
   const [error, setError] = useState("");
   const [open, setOpen] = useState<Sticker | null>(null);
   const [posting, setPosting] = useState(false);
+  const [kept, setKept] = useState<Set<string>>(new Set());
+
+  // On sign-in, carry riddles solved while signed out into the account, then load Kept.
+  useEffect(() => {
+    if (!user) return setKept(new Set());
+    Promise.all(Object.entries(allSolved()).map(([id, a]) => unlock(id, a).catch(() => null)))
+      .then(() => keptIds())
+      .then(setKept);
+  }, [user?.id]);
+
+  function onKeptChange(id: string, on: boolean) {
+    setKept((k) => {
+      const n = new Set(k);
+      if (on) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+    if (!on && filter === "kept") setItems((xs) => xs.filter((x) => x.id !== id));
+  }
 
   const load = useCallback(
     async (p: number) => {
@@ -73,33 +95,40 @@ export default function App() {
     history.replaceState(null, "", url);
   }
 
-  const visibleFilters = filters.filter((f) => f.id !== "mine" || user);
+  const visibleFilters = filters.filter((f) => (f.id !== "mine" && f.id !== "kept") || user);
 
   return (
     <>
       <header className="bar">
         <a className="logo" href="/" aria-label="Sticker Brains home">
-          <span>Sticker</span>
-          <span>Brains</span>
+          <Knot />
+          <span>Sticker Brains</span>
         </a>
-        <input
-          className="search"
-          type="search"
-          placeholder="Search stickers or tags"
-          aria-label="Search stickers or tags"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <label className="search">
+          <Icon name="search" />
+          <input
+            type="search"
+            placeholder="Search stickers or tags"
+            aria-label="Search stickers or tags"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
         <div className="bar-actions">
+          {user && (
+            <button className="btn btn-quiet kept-count" aria-pressed={filter === "kept"} onClick={() => setFilter("kept")}>
+              <Icon name="kept" />Kept <span className="num">{kept.size}</span>
+            </button>
+          )}
           <button className="btn btn-sun" onClick={() => setPosting(true)}>
-            Post a sticker
+            <Icon name="plus" />Post
           </button>
           {user ? (
-            <button className="btn btn-ghost" onClick={() => signOut()} title={user.email ?? ""}>
+            <button className="btn btn-quiet" onClick={() => signOut()} title={user.email ?? ""}>
               Sign out
             </button>
           ) : (
-            <button className="btn btn-ghost" onClick={() => signIn()}>
+            <button className="btn btn-line" onClick={() => signIn()}>
               Sign in
             </button>
           )}
@@ -117,6 +146,7 @@ export default function App() {
           </div>
         ) : (
           <>
+            <h1 className="lede">Stickers you earn. <span>Solve the riddle, keep the sticker.</span></h1>
             <div className="controls">
               <div className="chips" role="group" aria-label="Show">
                 {visibleFilters.map((f) => (
@@ -144,11 +174,14 @@ export default function App() {
             <Gallery
               items={items}
               loading={loading}
+              kept={kept}
               empty={
                 search
                   ? `No stickers match “${search}”. Try a different word.`
                   : filter === "mine"
                     ? "You haven't posted anything yet."
+                    : filter === "kept"
+                    ? "Nothing kept yet. Solve a riddle or keep a free sticker and it lands here."
                     : "No stickers here yet. Post the first one."
               }
               onOpen={show}
@@ -175,6 +208,8 @@ export default function App() {
         <StickerDialog
           sticker={open}
           user={user}
+          kept={kept.has(open.id)}
+          onKeptChange={onKeptChange}
           onClose={() => show(null)}
           onDeleted={() => {
             setItems((xs) => xs.filter((x) => x.id !== open.id));
