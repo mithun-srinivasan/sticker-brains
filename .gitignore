@@ -1,12 +1,10 @@
 node_modules
 dist
 .DS_Store
-server/public
-vite.config.ts.*
-*.tar.gz
-.local/
 .env
-attached_assets/
-*.db
-*.sqlite
-*.sqlite3
+.vercel
+
+# Supabase local state
+supabase/.temp
+supabase/.branches
+tsconfig.tsbuildinfo
