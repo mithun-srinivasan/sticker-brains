@@ -43,9 +43,15 @@ export default function App() {
   // On sign-in, carry riddles solved while signed out into the account, then load Kept.
   useEffect(() => {
     if (!user) return setKept(new Set());
-    Promise.all(Object.entries(allSolved()).map(([id, a]) => unlock(id, a).catch(() => null)))
-      .then(() => keptIds())
-      .then(setKept);
+    (async () => {
+      let ids = await keptIds();
+      const missing = Object.entries(allSolved()).filter(([id]) => !ids.has(id));
+      if (missing.length) {
+        await Promise.all(missing.map(([id, a]) => unlock(id, a).catch(() => null)));
+        ids = await keptIds();
+      }
+      setKept(ids);
+    })();
   }, [user?.id]);
 
   function onKeptChange(id: string, on: boolean) {

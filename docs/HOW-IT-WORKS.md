@@ -55,8 +55,21 @@ So nobody can peek at the answer or the real image by poking around in the
 browser. Answers ignore capitals, spaces and punctuation, and the poster can
 add other accepted spellings.
 
-Your browser remembers riddles you've solved, so you don't have to solve
-them again.
+## Keeping stickers (your Kept collection)
+
+When you're signed in and solve a riddle, the `unlock` function also saves
+the sticker to a `collection` table under your account. Free stickers have a
+**Keep** button that does the same. The **Kept** tab shows them all, on any
+device.
+
+Later, to download a kept riddle sticker, the page asks `unlock` again with
+no answer. The function checks that the sticker is in your collection and
+sends a fresh one-hour link. Nobody can add a riddle sticker to their
+collection without solving it: the database only lets people keep free
+stickers themselves, and only the function can keep riddle ones.
+
+Signed out, your browser remembers riddles you've solved. When you sign in,
+those are moved into your account.
 
 ## Keeping it clean
 
@@ -71,9 +84,10 @@ them again.
 
 | What | File |
 | --- | --- |
-| Database tables and rules | `supabase/migrations/…_init.sql` |
+| Database tables and rules | `supabase/migrations/` (`…_init.sql`, `…_collection.sql`) |
 | Riddle checker | `supabase/functions/unlock/index.ts` |
 | Talking to Supabase | `src/lib/api.ts` |
 | Image resizing | `src/lib/images.ts` |
 | Gallery, sticker page, post form | `src/components/` |
+| Kolam loop, logo and icons | `src/components/Kolam.tsx` |
 | Colours and layout | `src/styles.css` |

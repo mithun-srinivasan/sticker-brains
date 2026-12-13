@@ -49,14 +49,18 @@ export function Gallery({ items, loading, empty, kept, onOpen, onPost }: {
 }
 
 // Kept riddle stickers show the real image, not the blurred preview.
-const real = new Map<string, Promise<string | undefined>>();
+// Signed links last an hour; refetch a little before that.
+const real = new Map<string, { at: number; url: Promise<string | undefined> }>();
 function Art({ sticker, kept }: { sticker: Sticker; kept: boolean }) {
   const [src, setSrc] = useState(publicUrl(sticker.image_path));
   useEffect(() => {
     if (!kept || !sticker.locked) return;
-    if (!real.has(sticker.id)) real.set(sticker.id, unlock(sticker.id).then((r) => r.url).catch(() => undefined));
+    const hit = real.get(sticker.id);
+    if (!hit || Date.now() - hit.at > 50 * 60_000) {
+      real.set(sticker.id, { at: Date.now(), url: unlock(sticker.id).then((r) => r.url).catch(() => undefined) });
+    }
     let live = true;
-    real.get(sticker.id)!.then((u) => live && u && setSrc(u));
+    real.get(sticker.id)!.url.then((u) => live && u && setSrc(u));
     return () => { live = false; };
   }, [kept, sticker]);
   return <img src={src} alt="" loading="lazy" />;
