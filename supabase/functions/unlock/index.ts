@@ -3,6 +3,7 @@
 // Someone who already has it in their collection can get a fresh link with no
 // answer. Answers never leave the server.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { isCorrect } from "./answers.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -11,8 +12,6 @@ const cors = {
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
-
-const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "");
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -34,16 +33,18 @@ Deno.serve(async (req) => {
   const { data: who } = await admin.auth.getUser(token);
   const uid = who?.user?.id ?? null;
 
+  // Stickers hidden by reports can't be unlocked until they're reviewed.
   const { data: secret } = await admin
     .from("sticker_secrets")
-    .select("answer, accept, locked_path")
+    .select("answer, accept, locked_path, stickers!inner(hidden)")
     .eq("sticker_id", id)
+    .eq("stickers.hidden", false)
     .maybeSingle();
   if (!secret) return json({ error: "That sticker isn't locked or doesn't exist" }, 404);
 
   let correct = false;
   if (typeof guess === "string") {
-    correct = [secret.answer, ...secret.accept].some((a: string) => norm(a) === norm(guess as string));
+    correct = isCorrect(guess, [secret.answer, ...secret.accept]);
   } else if (uid) {
     const { data: kept } = await admin.from("collection").select("sticker_id")
       .eq("user_id", uid).eq("sticker_id", id).maybeSingle();

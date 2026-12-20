@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getSticker, keptIds, listStickers, PAGE, unlock, type Filter, type Sort, type Sticker } from "./lib/api";
 import { signIn, signOut, useUser } from "./lib/auth";
 import { configured } from "./lib/supabase";
@@ -7,6 +7,7 @@ import { StickerDialog } from "./components/StickerDialog";
 import { PostDialog } from "./components/PostDialog";
 import { Icon, Knot } from "./components/Kolam";
 import { allSolved } from "./lib/solved";
+import { ENDS, now } from "./campaign/dates";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
@@ -42,7 +43,11 @@ export default function App() {
 
   // On sign-in, carry riddles solved while signed out into the account, then load Kept.
   useEffect(() => {
-    if (!user) return setKept(new Set());
+    if (!user) {
+      setKept(new Set());
+      setFilter((f) => (f === "mine" || f === "kept" ? "all" : f)); // those two need an account
+      return;
+    }
     (async () => {
       let ids = await keptIds();
       const missing = Object.entries(allSolved()).filter(([id]) => !ids.has(id));
@@ -64,20 +69,23 @@ export default function App() {
     if (!on && filter === "kept") setItems((xs) => xs.filter((x) => x.id !== id));
   }
 
+  const latest = useRef(0);
   const load = useCallback(
     async (p: number) => {
       if (!configured) return setLoading(false);
+      const request = ++latest.current; // a slow, older reply must not replace a newer one
       setLoading(true);
       setError("");
       try {
         const rows = await listStickers({ filter, sort, search, userId: user?.id, page: p });
+        if (request !== latest.current) return;
         setItems((prev) => (p === 0 ? rows : [...prev, ...rows]));
         setMore(rows.length === PAGE);
         setPage(p);
       } catch {
-        setError("Couldn't load stickers. Check your connection and reload.");
+        if (request === latest.current) setError("Couldn't load stickers. Check your connection and reload.");
       } finally {
-        setLoading(false);
+        if (request === latest.current) setLoading(false);
       }
     },
     [filter, sort, search, user?.id],
@@ -142,6 +150,12 @@ export default function App() {
       </header>
 
       <main className="mat">
+        {now() < ENDS && (
+          <a className="mela-link" href="/shebuilds/">
+            <img src="/campaign/auto.webp" alt="" width="64" height="64" />
+            <span><strong>Moolai Mela is on!</strong> 12 silly brain teasers, 12 stickers. Ends 1 January.</span>
+          </a>
+        )}
         {!configured ? (
           <div className="notice">
             <h2>Almost there</h2>

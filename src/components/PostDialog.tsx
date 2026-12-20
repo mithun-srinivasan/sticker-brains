@@ -5,6 +5,8 @@ import { prepareSticker } from "../lib/images";
 import { signIn } from "../lib/auth";
 import { Modal } from "./Modal";
 
+// No GIFs: resizing would silently drop the animation.
+const types = ["image/png", "image/jpeg", "image/webp"];
 const split = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
 export function PostDialog({ user, onClose, onPosted }: {
@@ -47,7 +49,7 @@ export function PostDialog({ user, onClose, onPosted }: {
   function pick(f: File | undefined) {
     setError("");
     if (!f) return;
-    if (!f.type.startsWith("image/")) return setError("Choose an image file: PNG, JPG, WebP or GIF.");
+    if (!types.includes(f.type)) return setError("Choose a PNG, JPG or WebP image.");
     if (f.size > 10 * 1024 * 1024) return setError("That image is over 10 MB. Choose a smaller one.");
     setFile(f);
     setPreview(URL.createObjectURL(f));
@@ -104,7 +106,7 @@ export function PostDialog({ user, onClose, onPosted }: {
           )}
           <input
             type="file"
-            accept="image/png,image/jpeg,image/webp,image/gif"
+            accept={types.join()}
             data-autofocus
             onChange={(e) => pick(e.target.files?.[0])}
           />

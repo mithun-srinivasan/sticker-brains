@@ -14,6 +14,19 @@ export const allSolved = () => read();
 
 export const solvedAnswer = (id: string) => read()[id];
 
+function write(all: Record<string, string>) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(all));
+  } catch {
+    // Storage is blocked or full: the sticker still opens, it just isn't remembered.
+  }
+}
+
 export function rememberSolved(id: string, answer: string) {
-  localStorage.setItem(KEY, JSON.stringify({ ...read(), [id]: answer }));
+  write({ ...read(), [id]: answer });
+}
+
+export function forgetSolved(id: string) {
+  const { [id]: _, ...rest } = read();
+  write(rest);
 }

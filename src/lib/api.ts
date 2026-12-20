@@ -88,7 +88,8 @@ export async function download(sticker: Sticker, url: string) {
   a.download = `${sticker.title.replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") || "sticker"}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  supabase.rpc("count_download", { p_id: sticker.id });
+  // Supabase only sends the request once .then() is called.
+  supabase.rpc("count_download", { p_id: sticker.id }).then(() => {});
 }
 
 export async function postSticker(input: {

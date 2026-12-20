@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { deleteSticker, download, keep, publicUrl, report, unkeep, unlock, type Sticker } from "../lib/api";
-import { rememberSolved, solvedAnswer } from "../lib/solved";
+import { forgetSolved, rememberSolved, solvedAnswer } from "../lib/solved";
 import { signIn } from "../lib/auth";
 import { Modal } from "./Modal";
 import { Icon, KolamRing } from "./Kolam";
@@ -97,8 +97,10 @@ export function StickerDialog({ sticker, user, kept, onKeptChange, onClose, onDe
                     disabled={busy || (sticker.locked && !kept)}
                     onClick={() =>
                       run(async () => {
-                        if (kept) await unkeep(sticker.id);
-                        else await keep(sticker.id);
+                        if (kept) {
+                          await unkeep(sticker.id);
+                          forgetSolved(sticker.id); // or the saved answer would keep it again
+                        } else await keep(sticker.id);
                         onKeptChange(sticker.id, !kept);
                       })
                     }

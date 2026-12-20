@@ -28,13 +28,17 @@ export async function prepareSticker(file: File) {
   full.getContext("2d")!.drawImage(img, 0, 0, w, h);
   const sticker = await toBlob(full, 0.9);
 
-  // A tiny, heavily blurred copy shown in place of locked stickers.
+  // A heavily blurred copy shown in place of locked stickers. Shrinking to 16px and
+  // stretching back blurs it in every browser; Safari ignores canvas blur filters.
+  const tiny = document.createElement("canvas");
+  const shrink = 16 / Math.max(w, h);
+  tiny.width = Math.max(1, Math.round(w * shrink));
+  tiny.height = Math.max(1, Math.round(h * shrink));
+  tiny.getContext("2d")!.drawImage(img, 0, 0, tiny.width, tiny.height);
   const small = document.createElement("canvas");
-  small.width = Math.round(w / 4);
-  small.height = Math.round(h / 4);
-  const ctx = small.getContext("2d")!;
-  ctx.filter = "blur(6px)";
-  ctx.drawImage(img, 0, 0, small.width, small.height);
+  small.width = Math.max(1, Math.round(w / 4));
+  small.height = Math.max(1, Math.round(h / 4));
+  small.getContext("2d")!.drawImage(tiny, 0, 0, small.width, small.height);
   const preview = await toBlob(small, 0.6);
 
   URL.revokeObjectURL(img.src);
