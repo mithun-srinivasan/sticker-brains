@@ -73,14 +73,25 @@ those are moved into your account.
 
 ## Moolai Mela (the campaign page)
 
-`/shebuilds/` is a separate page with twelve games. It doesn't use Supabase at all: the games run in
-the browser, and progress is saved in that browser only.
+`/shebuilds/` is a separate page with twelve games. The games run in the browser, and wins are saved
+there too.
+
+The leaderboard is optional and has **its own Supabase project** (`moolai-mela`), separate from the
+sticker wall. Joining takes a nickname, with no login. The browser makes a private ID that works like
+a password, and the "private link" carries it to another phone.
+
+- The tables are closed to the public. The page can only use four functions: save wins, open your
+  wins, show the top 20, and leave.
+- The database ignores games that haven't opened yet, and stops counting wins when the campaign ends.
+- **To remove a rude nickname:** open the `moolai-mela` project in Supabase, go to **Table Editor >
+  players** and set `hidden` to `true`.
+- The database setup is in `campaign-db/supabase/migrations/`.
 
 - Three games are open from the start. One more opens each midnight (Chennai time) from 23 to
   31 December. The campaign ends at the end of 1 January 2027.
 - After that, the link on the home page disappears and every game stays open to play for fun.
 - The answers are in the page's code, so a determined person can find them. That's fine for fun
-  stickers. Don't give out real prizes based on it.
+  stickers and a fun leaderboard. Don't give out real prizes based on it.
 - To preview another day, run `npm run dev` and open `/shebuilds/?now=2026-12-31`. This only works
   while developing.
 

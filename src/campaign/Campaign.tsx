@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon, KolamRing, Knot } from "../components/Kolam";
 import { Modal } from "../components/Modal";
+import { Board } from "./Board";
 import { challenges, opensAt, type Challenge } from "./data";
 import { ENDS, now } from "./dates";
 
@@ -40,8 +41,9 @@ export function Campaign() {
     return () => clearInterval(t);
   }, []);
 
-  function onSolved(id: string) {
-    const next = [...new Set([...solved, ...readSolved(), id])];
+  function addWins(ids: string[]) {
+    const next = [...new Set([...solved, ...readSolved(), ...ids])];
+    if (next.length === solved.length) return;
     setSolved(next);
     try {
       localStorage.setItem(KEY, JSON.stringify(next));
@@ -116,11 +118,13 @@ export function Campaign() {
             );
           })}
         </ul>
+
+        <Board solved={solved} addWins={addWins} />
       </main>
 
       <footer className="foot">
         <p>
-          Your progress is saved in this browser only, so there's no sign-in. Enjoyed this?{" "}
+          There's no sign-in. Your wins are saved in this browser, and on the leaderboard if you join it. Enjoyed this?{" "}
           <a href={`${COMMUNITY}#join`}>Join SheBuilds Tamil Nadu</a> or <a href="/">post a riddle sticker of your own</a>.
         </p>
       </footer>
@@ -131,7 +135,7 @@ export function Campaign() {
           c={open}
           won={solved.includes(open.id)}
           next={challenges.find((c) => isOpen(c) && c.id !== open.id && !solved.includes(c.id))}
-          onSolved={() => onSolved(open.id)}
+          onSolved={() => addWins([open.id])}
           onNext={setOpen}
           onClose={() => setOpen(null)}
         />

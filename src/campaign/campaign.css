@@ -28,6 +28,19 @@ a.btn { text-decoration: none; }
 .tile:disabled .ring { opacity: 0.45; }
 .soon { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--flour-dim); }
 
+/* ---------- Leaderboard ---------- */
+
+.board { max-width: 36rem; margin-top: 3.5rem; }
+.board-rows { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.board-rows li { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0.25rem; border-bottom: 1px solid var(--flour-faint); }
+.board-place { min-width: 1.75rem; color: var(--flour-dim); font-variant-numeric: tabular-nums; }
+.board-name { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.board-wins { color: var(--flour-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board-rows .is-me .board-name { color: var(--turmeric); }
+.board-note { margin: 0 0 1rem; color: var(--flour-dim); }
+.board-note strong { color: var(--flour); }
+.board-join label { display: block; margin-bottom: 0.6rem; color: var(--flour-dim); }
+
 /* ---------- Game sheet ---------- */
 
 .sheet-title:focus { outline: none; }
