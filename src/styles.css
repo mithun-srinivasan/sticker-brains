@@ -120,7 +120,7 @@ code { font-size: 0.9em; background: var(--earth-3); padding: 0.1em 0.35em; bord
 }
 .lede span { color: var(--turmeric); }
 
-/* Link to the Moolai Mela campaign; it disappears when the campaign ends. */
+/* Link to the Puzzle Kadai campaign; it disappears when the campaign ends. */
 .mela-link {
   display: flex; align-items: center; gap: 0.75rem; width: fit-content; max-width: 100%;
   margin: 0 0 1.5rem; padding: 0.4rem 1.25rem 0.4rem 0.5rem;

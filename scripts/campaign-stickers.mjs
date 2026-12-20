@@ -1,4 +1,4 @@
-// Draws the Moolai Mela campaign stickers and saves them to public/campaign/.
+// Draws the Puzzle Kadai campaign stickers and saves them to public/campaign/.
 // Only needed if you change the art:  BROWSER=<path to chrome/edge/brave> node scripts/campaign-stickers.mjs
 // All art here is original, drawn as SVG below.
 import sharp from "sharp";

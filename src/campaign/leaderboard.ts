@@ -1,4 +1,4 @@
-// Talks to the Moolai Mela leaderboard, which has its own Supabase project.
+// Talks to the Puzzle Kadai leaderboard, which has its own Supabase project.
 // Both values are public by design: the database only lets them call four functions.
 const URL_BASE = "https://ryzuncibybgahsrkoutt.supabase.co";
 const KEY = "sb_publishable_C3NEVVtb7d2x55AQ8wgkcQ_jn6uAk4E";

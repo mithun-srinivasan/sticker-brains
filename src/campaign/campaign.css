@@ -1,32 +1,80 @@
-/* Moolai Mela. Same kolam doorstep as the main site; base colours come from styles.css.
-   The ink colours are the sticker palette, used only for pieces inside the games. */
-:root { --ink-teal: #50c8c8; --ink-coral: #f87868; --ink-green: #9ccf8f; --ink-lav: #b9a6e0; }
+/* Puzzle Kadai wears the SheBuilds Tamil Nadu brand: cream, maroon, coral, dark outlines and
+   hard shadows, with their colour values. Layout and components come from styles.css; this file
+   only loads on the campaign page, so the sticker wall keeps its own kolam look. */
+:root {
+  --ink: #14100e;
+  --cream: #f8f0e0;
+  --maroon: #981020;
+  --coral: #f87868;
+  --yellow: #f5b942;
+  --ink-teal: #50c8c8; --ink-coral: #f87868; --ink-green: #9ccf8f; --ink-lav: #b9a6e0;
+
+  /* The shared components read these names, so the new brand flows through them. */
+  --earth: var(--cream);
+  --earth-2: #fff;
+  --earth-3: #f3e2c4;
+  --flour: var(--ink);
+  --flour-dim: #5f5a53;
+  --flour-faint: rgb(20 16 14 / 0.22);
+  --turmeric: var(--maroon);
+  --kumkum: #c41e30;
+  --display: "Space Grotesk", "Mukta Malar", system-ui, sans-serif;
+  --body: "Space Grotesk", "Mukta Malar", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body { background-image: radial-gradient(circle, rgb(152 16 32 / 0.13) 1.3px, transparent 1.6px); }
+.bar { background: var(--cream); backdrop-filter: none; border-bottom: 2px solid var(--ink); }
+.knot { stroke: var(--maroon); }
+.knot circle { fill: var(--coral); }
+.partners { display: flex; align-items: center; gap: 0.9rem; }
+.partners > a:first-child { display: block; line-height: 0; }
+.partners img { width: auto; height: 3.25rem; }
+.partners > span { width: 2px; height: 2rem; background: var(--ink); }
 
 a.btn { text-decoration: none; }
+.btn { transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease), background-color 0.2s var(--ease); }
+.btn-sun, .btn-line { border: 2px solid var(--ink); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.btn-sun { background: var(--coral); }
+.btn-line { background: #fff; }
+.btn-sun:hover:not(:disabled) { background: #ff9385; }
+.btn-line:hover:not(:disabled) { background: var(--earth-3); box-shadow: 3px 3px 0 var(--ink); }
+.btn-sun:active:not(:disabled), .btn-line:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+.modal { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.modal::backdrop { background: rgb(20 16 14 / 0.6); }
+.cell { border: 2px solid var(--ink); box-shadow: none; }
+.tile:hover .cell, .tile:focus-visible .cell { box-shadow: 4px 4px 0 var(--ink); }
+.cell img, .detail-art img { filter: drop-shadow(0 5px 7px rgb(20 16 14 / 0.28)); }
+.tile-locked .cell img { filter: blur(8px) saturate(0.8); }
+.detail-art { border: 2px solid var(--ink); background: radial-gradient(circle, rgb(152 16 32 / 0.13) 1.3px, transparent 1.6px) 12px 12px / var(--pitch) var(--pitch), var(--cream); }
+.badge { border: 2px solid var(--ink); box-shadow: none; }
+.riddle-q { font-weight: 700; }
+.answer input { border: 2px solid var(--ink); box-shadow: none; }
 .foot a, .mela-lede a { color: var(--flour); text-underline-offset: 3px; }
 .foot a:hover, .mela-lede a:hover { color: var(--turmeric); }
 
-.mela { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin: 0.5rem 0 3rem; }
+.mela { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin: 0.5rem 0 3rem; padding: clamp(1.25rem, 4vw, 3rem); border: 2px solid var(--ink); border-radius: 48px; background: var(--cream); }
 .mela h1 {
   margin: 0 0 0.75rem; color: var(--turmeric);
-  font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 9vw, 5.75rem); line-height: 0.95; letter-spacing: -0.03em; text-wrap: balance;
+  font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance;
 }
 .mela-lede { margin: 0 0 1.5rem; max-width: 42ch; font-size: 1.1875rem; }
 .mela .solved { margin: 0; min-height: 2.75rem; }
 .mela-time { margin: 1.25rem 0 0; color: var(--flour-dim); font-variant-numeric: tabular-nums; }
 .mela-time strong { color: var(--flour); }
 .mela-art { position: relative; aspect-ratio: 5 / 4; width: 100%; max-width: 32rem; margin: 0 auto; }
-.mela-art img { position: absolute; height: auto; filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.45)); }
+.mela-art img { position: absolute; height: auto; filter: drop-shadow(0 8px 10px rgb(20 16 14 / 0.3)); }
 .mela-art img:nth-child(1) { left: 29%; bottom: 0; width: 42%; z-index: 1; }
 .mela-art img:nth-child(2) { left: 0; top: 0; width: 40%; transform: rotate(-9deg); }
 .mela-art img:nth-child(3) { right: 0; top: 2%; width: 40%; transform: rotate(8deg); }
-.mela-h2 { margin: 0 0 1.25rem; font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1.1; }
+.mela-h2 { margin: 0 0 1.25rem; font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.1; }
 
 .tile:disabled { opacity: 1; }
 .tile:disabled .tile-title { color: var(--flour-dim); }
 .tile:disabled:hover .cell { transform: none; box-shadow: inset 0 0 0 1px var(--flour-faint); }
 .tile:disabled .ring { opacity: 0.45; }
-.soon { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--flour-dim); }
+.soon { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.6rem; color: var(--flour-dim); }
 
 /* ---------- Leaderboard ---------- */
 
@@ -82,9 +130,9 @@ a.btn { text-decoration: none; }
 
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
 .legend li { display: flex; align-items: center; gap: 0.35rem; }
-.dish { width: 1.5rem; height: 1.5rem; }
+.dish { width: 1.5rem; height: 1.5rem; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; overflow: visible; }
 .dish-0 { fill: #fff; }
-.dish-1 { fill: var(--turmeric); }
+.dish-1 { fill: var(--yellow); }
 .dish-2 { fill: var(--ink-coral); }
 .dish-3 { fill: var(--ink-teal); }
 .grid.sudoku { position: relative; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 19rem; }
@@ -97,10 +145,10 @@ a.btn { text-decoration: none; }
 .sudoku button.is-given { background: var(--earth); box-shadow: inset 0 0 0 1px var(--flour-faint); }
 
 .rooms { grid-template-columns: repeat(3, 1fr); max-width: 17rem; }
-.rooms button { aspect-ratio: 1; background: var(--earth); box-shadow: inset 0 0 0 1px var(--flour-faint); }
-.rooms svg { width: 55%; fill: none; stroke: var(--flour-dim); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.rooms button.is-lit { background: var(--turmeric); }
-.rooms .is-lit svg { stroke: var(--earth); fill: #fff3cf; }
+.rooms button { aspect-ratio: 1; background: #3b332e; }
+.rooms svg { width: 55%; fill: none; stroke: #c9bba8; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rooms button.is-lit { background: var(--yellow); box-shadow: inset 0 0 0 2px var(--ink); }
+.rooms .is-lit svg { stroke: var(--ink); fill: #fff3cf; }
 
 .grid.slider { grid-template-columns: repeat(3, 1fr); gap: 4px; max-width: 20rem; }
 .slider > * { aspect-ratio: 1; }
@@ -112,14 +160,14 @@ a.btn { text-decoration: none; }
 
 .code { display: flex; flex-direction: column; gap: 0.4rem; padding: 0; list-style: none; }
 .code li { display: flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem; border-radius: 12px; background: var(--earth); }
-.code code { flex: 1; min-width: 0; padding: 0; background: none; overflow-wrap: anywhere; }
+.code code { font-size: 0.875rem; flex: 1; min-width: 0; padding: 0; background: none; overflow-wrap: anywhere; }
 .code button { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 10px; background: var(--earth-3); }
 .code button:hover:not(:disabled) { background: var(--flour); color: var(--earth); }
 .code button:disabled { opacity: 0.3; }
 
 .traffic {
   position: relative; width: min(100% - 3rem, 21rem); aspect-ratio: 1; margin-right: 3rem; touch-action: none;
-  border-radius: 12px; background-color: var(--earth); box-shadow: 0 0 0 3px var(--flour-dim);
+  border-radius: 12px; background-color: var(--earth); box-shadow: 0 0 0 3px var(--ink);
   background-image: linear-gradient(var(--flour-faint) 1px, transparent 1px), linear-gradient(90deg, var(--flour-faint) 1px, transparent 1px);
   background-size: calc(100% / 6) calc(100% / 6);
 }
@@ -129,16 +177,16 @@ a.btn { text-decoration: none; }
 }
 .car { position: absolute; padding: 3px; border: 0; background: none; touch-action: none; cursor: grab; transition: left 0.25s var(--ease), top 0.25s var(--ease); }
 .car span {
-  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 10px; overflow: hidden;
-  background: var(--ink-lav); color: var(--earth); font-weight: 700; font-size: 0.8125rem; line-height: 1; user-select: none;
+  display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden;
+  background: var(--ink-lav); color: var(--ink); font-weight: 700; font-size: 0.8125rem; line-height: 1; user-select: none;
 }
 .car-v span { writing-mode: vertical-rl; }
-.car-0 span { background: var(--turmeric); }
+.car-0 span { background: var(--yellow); }
 .car-1 span { background: var(--ink-coral); }
 .car-2 span { background: #fff; }
 .car-3 span, .car-5 span { background: var(--ink-teal); }
 .car-4 span, .car-7 span { background: var(--ink-green); }
-.car.is-up span { box-shadow: inset 0 0 0 3px var(--earth), 0 0 0 2px var(--flour); }
+.car.is-up span { box-shadow: 0 0 0 3px var(--maroon); }
 
 .grid.words { grid-template-columns: repeat(4, 1fr); gap: 0.35rem; max-width: none; }
 .words button { min-height: 3.75rem; font-size: clamp(0.75rem, 3.3vw, 0.9375rem); }
@@ -148,6 +196,7 @@ a.btn { text-decoration: none; }
 .prize-cheer { margin: 0 0 1.25rem; text-align: center; font-size: 1.125rem; text-wrap: balance; }
 
 @media (max-width: 720px) {
-  .mela { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2.25rem; }
+  .mela { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2.25rem; border-radius: 28px; }
+  .modal { border-width: 2px 0 0; box-shadow: none; }
   .mela-art { max-width: 20rem; }
 }

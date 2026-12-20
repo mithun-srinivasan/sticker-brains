@@ -166,7 +166,11 @@ Wet earth, rice flour and turmeric, with kumkum red kept for things that went wr
 ### Named Rules
 **The One Yellow Rule.** Turmeric means "you can do this" or "this is yours". If something yellow is neither, change its colour.
 
-**The Ink Stays in the Sticker Rule.** Teal, coral, green and lavender belong to sticker art and game pieces. They never colour buttons, headings, page backgrounds or navigation, on campaign pages included.
+**The Ink Stays in the Sticker Rule.** Teal, coral, green and lavender belong to sticker art and game pieces. They never colour buttons, headings, page backgrounds or navigation on the sticker wall.
+
+**The Guest Brand Rule.** A page made for a partner community wears that community's colours and font, and keeps our layout, kolam loop and stickers. It changes shared colour names in its own stylesheet, never in the sticker wall's.
+
+Puzzle Kadai does this for SheBuilds Tamil Nadu: cream (#f8f0e0) ground, maroon (#981020) headings, coral (#f87868) buttons, 2px dark (#14100e) outlines, hard shadows and Space Grotesk, with Mukta Malar for Tamil. Their logo is used unchanged, on cream.
 
 ## Typography
 
@@ -272,7 +276,7 @@ Plain Earth Control tiles with 12px corners. Picked turns Rice Flour; solved tur
 ### Don't:
 - **Don't** build a white-card meme gallery. Stickers sit on dark earth, never in plain white boxes.
 - **Don't** drift into the neon gamer look: no glowing edges, pure black backgrounds or arcade effects.
-- **Don't** use teal, coral, green or lavender outside sticker art and game pieces.
+- **Don't** use teal, coral, green or lavender outside sticker art and game pieces, except on a partner's page where they are the partner's own colours.
 - **Don't** use kumkum (#ff6f61) for anything except wrong answers, errors and deleting.
 - **Don't** place badges or buttons over a sticker's caption once it has been won.
 - **Don't** use emoji or text symbols as icons. Draw them as 2px rounded strokes.

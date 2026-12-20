@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T11:03:57+00:00",
+  "generatedAt": "2026-12-20T11:48:07+00:00",
   "title": "Design System: Sticker Brains",
   "extensions": {
     "colorMeta": {
@@ -369,7 +369,12 @@
       },
       {
         "name": "The Ink Stays in the Sticker Rule",
-        "body": "Teal, coral, green and lavender belong to sticker art and game pieces. They never colour buttons, headings, page backgrounds or navigation, on campaign pages included.",
+        "body": "Teal, coral, green and lavender belong to sticker art and game pieces. They never colour buttons, headings, page backgrounds or navigation on the sticker wall.",
+        "section": "colors"
+      },
+      {
+        "name": "The Guest Brand Rule",
+        "body": "A page made for a partner community wears that community's colours and font, and keeps our layout, kolam loop and stickers. It changes shared colour names in its own stylesheet, never in the sticker wall's.",
         "section": "colors"
       },
       {
@@ -395,7 +400,7 @@
     "donts": [
       "Don't build a white-card meme gallery. Stickers sit on dark earth, never in plain white boxes.",
       "Don't drift into the neon gamer look: no glowing edges, pure black backgrounds or arcade effects.",
-      "Don't use teal, coral, green or lavender outside sticker art and game pieces.",
+      "Don't use teal, coral, green or lavender outside sticker art and game pieces, except on a partner's page where they are the partner's own colours.",
       "Don't use kumkum (#ff6f61) for anything except wrong answers, errors and deleting.",
       "Don't place badges or buttons over a sticker's caption once it has been won.",
       "Don't use emoji or text symbols as icons. Draw them as 2px rounded strokes."

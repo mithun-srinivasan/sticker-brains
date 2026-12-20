@@ -153,7 +153,7 @@ export default function App() {
         {now() < ENDS && (
           <a className="mela-link" href="/shebuilds/">
             <img src="/campaign/auto.webp" alt="" width="64" height="64" />
-            <span><strong>Moolai Mela is on!</strong> 12 silly brain teasers, 12 stickers. Ends 1 January.</span>
+            <span><strong>Puzzle Kadai is on!</strong> 12 silly brain teasers, 12 stickers. Ends 1 January.</span>
           </a>
         )}
         {!configured ? (

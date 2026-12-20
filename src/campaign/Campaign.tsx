@@ -58,21 +58,24 @@ export function Campaign() {
   const next = challenges.find((c) => isOpen(c) && !solved.includes(c.id));
   const upcoming = challenges.find((c) => !isOpen(c));
   const all = count === challenges.length;
-  const brag = `${all ? "I finished Moolai Mela! All 12 stickers are mine." : `My brain has won ${count} of 12 stickers at Moolai Mela.`} Beat me: ${location.origin}/shebuilds/`;
+  const brag = `${all ? "I finished Puzzle Kadai! All 12 stickers are mine." : `My brain has won ${count} of 12 stickers at Puzzle Kadai.`} Beat me: ${location.origin}/shebuilds/`;
 
   return (
     <>
       <header className="bar">
-        <a className="logo" href="/" aria-label="Sticker Brains home"><Knot /><span>Sticker Brains</span></a>
-        <div className="bar-actions"><a className="btn btn-quiet" href="/">All stickers</a></div>
+        <div className="partners">
+          <a href={COMMUNITY}><img src="/campaign/shebuilds-logo.png" alt="SheBuilds Tamil Nadu" width="440" height="301" /></a>
+          <span aria-hidden />
+          <a className="logo" href="/" aria-label="Sticker Brains home"><Knot /><span>Sticker Brains</span></a>
+        </div>
       </header>
 
       <main className="mat">
         <section className="mela">
           <div>
-            <h1>Moolai Mela</h1>
+            <h1>Puzzle Kadai</h1>
             <p className="mela-lede">
-              A brain fair for the <a href={COMMUNITY}>SheBuilds Tamil Nadu</a> community. Nine silly puzzles, three sillier
+              A little puzzle shop for the <a href={COMMUNITY}>SheBuilds Tamil Nadu</a> community. Nine silly puzzles, three sillier
               riddles. Solve one, win a sticker for your WhatsApp.
             </p>
             <div className="actions">
@@ -90,7 +93,7 @@ export function Campaign() {
               )}
             </div>
             <p className="mela-time">
-              {left ? <><strong>{left}.</strong> Ends 1 January 2027, 11:59 PM.</> : "Moolai Mela has ended, but you can still play everything for fun."}
+              {left ? <><strong>{left}.</strong> Ends 1 January 2027, 11:59 PM.</> : "Puzzle Kadai has ended, but you can still play everything for fun."}
             </p>
           </div>
           <div className="mela-art" aria-hidden>
@@ -182,7 +185,7 @@ function Play({ c, won, next, onSolved, onNext, onClose }: {
           </div>
           <p className="prize-cheer" role="status">{c.cheer}</p>
           <div className="actions prize-actions">
-            <a className="btn btn-sun" href={art(c)} download={`moolai-mela-${c.id}.webp`}><Icon name="download" />Download sticker</a>
+            <a className="btn btn-sun" href={art(c)} download={`puzzle-kadai-${c.id}.webp`}><Icon name="download" />Download sticker</a>
             {next && <button className="btn btn-line" onClick={() => onNext(next)}>Play the next one</button>}
             <button className="btn btn-quiet" onClick={() => { setPlaying(true); setJustWon(false); }}>Play again</button>
           </div>

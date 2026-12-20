@@ -71,7 +71,7 @@ stickers themselves, and only the function can keep riddle ones.
 Signed out, your browser remembers riddles you've solved. When you sign in,
 those are moved into your account.
 
-## Moolai Mela (the campaign page)
+## Puzzle Kadai (the campaign page)
 
 `/shebuilds/` is a separate page with twelve games. The games run in the browser, and wins are saved
 there too.
