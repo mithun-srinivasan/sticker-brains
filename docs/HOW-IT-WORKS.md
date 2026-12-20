@@ -71,6 +71,22 @@ stickers themselves, and only the function can keep riddle ones.
 Signed out, your browser remembers riddles you've solved. When you sign in,
 those are moved into your account.
 
+## Moolai Mela (the campaign page)
+
+`/shebuilds/` is a separate page with twelve games. It doesn't use Supabase at all: the games run in
+the browser, and progress is saved in that browser only.
+
+- Three games are open from the start. One more opens each midnight (Chennai time) from 23 to
+  31 December. The campaign ends at the end of 1 January 2027.
+- After that, the link on the home page disappears and every game stays open to play for fun.
+- The answers are in the page's code, so a determined person can find them. That's fine for fun
+  stickers. Don't give out real prizes based on it.
+- To preview another day, run `npm run dev` and open `/shebuilds/?now=2026-12-31`. This only works
+  while developing.
+
+The words and dates are in `src/campaign/data.ts`, the games in `src/campaign/puzzles.tsx`, and the
+sticker drawings in `scripts/campaign-stickers.mjs`.
+
 ## Keeping it clean
 
 - Anyone signed in can report a sticker. **Three reports hide it

@@ -10,6 +10,12 @@ Post your stickers. Download everyone else's. Some are locked behind a riddle.
 - Search by name or tag, sort by newest or most downloaded
 - Three reports hide a sticker until it's reviewed
 
+## Moolai Mela (until 1 January 2027)
+
+A puzzle campaign for the SheBuilds Tamil Nadu community, at `/shebuilds/`: nine puzzles and three
+riddles, each with its own sticker. How it works, and how to change it, is in
+[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md#moolai-mela-the-campaign-page).
+
 ## Get started
 
 ```bash
