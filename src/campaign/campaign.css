@@ -29,7 +29,7 @@ body { background-image: radial-gradient(circle, rgb(152 16 32 / 0.13) 1.3px, tr
 .knot circle { fill: var(--coral); }
 .partners { display: flex; align-items: center; gap: 0.9rem; }
 .partners > a:first-child { display: block; line-height: 0; }
-.partners img { width: auto; height: 3.25rem; }
+.partners img { width: auto; height: 4rem; }
 .partners > span { width: 2px; height: 2rem; background: var(--ink); }
 
 a.btn { text-decoration: none; }

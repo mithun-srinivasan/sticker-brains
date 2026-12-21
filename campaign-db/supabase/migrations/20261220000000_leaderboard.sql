@@ -1,4 +1,4 @@
--- Moolai Mela leaderboard. This is its own Supabase project, separate from the sticker wall.
+-- Puzzle Kadai leaderboard. This is its own Supabase project, separate from the sticker wall.
 -- Nobody can read or write these tables directly; the page only uses the functions below.
 
 -- The games that count, and when each one opens (Chennai time).

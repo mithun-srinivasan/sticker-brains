@@ -76,14 +76,14 @@ those are moved into your account.
 `/shebuilds/` is a separate page with twelve games. The games run in the browser, and wins are saved
 there too.
 
-The leaderboard is optional and has **its own Supabase project** (`moolai-mela`), separate from the
+The leaderboard is optional and has **its own Supabase project** (`puzzle kadai`), separate from the
 sticker wall. Joining takes a nickname, with no login. The browser makes a private ID that works like
 a password, and the "private link" carries it to another phone.
 
 - The tables are closed to the public. The page can only use four functions: save wins, open your
   wins, show the top 20, and leave.
 - The database ignores games that haven't opened yet, and stops counting wins when the campaign ends.
-- **To remove a rude nickname:** open the `moolai-mela` project in Supabase, go to **Table Editor >
+- **To remove a rude nickname:** open the `puzzle kadai` project in Supabase, go to **Table Editor >
   players** and set `hidden` to `true`.
 - The database setup is in `campaign-db/supabase/migrations/`.
 

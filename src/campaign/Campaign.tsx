@@ -64,7 +64,7 @@ export function Campaign() {
     <>
       <header className="bar">
         <div className="partners">
-          <a href={COMMUNITY}><img src="/campaign/shebuilds-logo.png" alt="SheBuilds Tamil Nadu" width="440" height="301" /></a>
+          <a href={COMMUNITY}><img src="/campaign/shebuilds-logo.png" alt="SheBuilds Chennai" width="440" height="360" /></a>
           <span aria-hidden />
           <a className="logo" href="/" aria-label="Sticker Brains home"><Knot /><span>Sticker Brains</span></a>
         </div>
