@@ -4,14 +4,11 @@ Post your stickers. Download everyone else's. Some are locked behind a riddle: s
 sticker is yours.
 
 **[Open the sticker wall](https://sticker-brains.vercel.app)** ·
-**[Play Puzzle Kadai](https://sticker-brains.vercel.app/shebuilds/)** ·
 [Set up your own](docs/SETUP.md)
 
-[![The Puzzle Kadai page, with its start and end dates and the first few puzzles](docs/images/puzzle-kadai.png)](https://sticker-brains.vercel.app/shebuilds/)
+[![The Sticker Brains wall, with search, filters and the line "Stickers you earn. Solve the riddle, keep the sticker."](docs/images/sticker-wall.png)](https://sticker-brains.vercel.app)
 
 ## What you can do
-
-**On the sticker wall**
 
 - Browse, search and download without an account
 - Sign in with Google to post stickers
@@ -19,11 +16,18 @@ sticker is yours.
 - Find everything you've solved or saved under **Kept**, on every device
 - Report a sticker: three reports hide it until it's reviewed
 
-**At Puzzle Kadai** (20 December 2026 to 1 January 2027)
+<!-- Puzzle Kadai is a timed event. After 1 January 2027, delete from here... -->
+## On now: Puzzle Kadai
 
-- Play nine puzzles and three riddles made for the SheBuilds Tamil Nadu community
-- Win a sticker for each one
-- Join the leaderboard with just a nickname
+**20 December 2026 to 1 January 2027, 11:59 PM (Chennai time)**
+
+<a href="https://sticker-brains.vercel.app/shebuilds/"><img src="docs/images/puzzle-kadai.png" width="420" alt="Puzzle Kadai: a fun year-end activity, with its start and end dates and three of the stickers"></a>
+
+A fun year-end activity for the SheBuilds Tamil Nadu community. Play nine puzzles and three riddles, win a
+sticker for each, and join the leaderboard with just a nickname. New puzzles open daily until 31 December.
+
+**[Play before it ends](https://sticker-brains.vercel.app/shebuilds/)**
+<!-- ...to here. -->
 
 ## How it fits together
 
