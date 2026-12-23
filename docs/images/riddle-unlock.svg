@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 636" width="960" height="636" role="img" aria-labelledby="riddle-unlock-title riddle-unlock-desc" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<title id="riddle-unlock-title">How a riddle unlocks a sticker</title>
+<desc id="riddle-unlock-desc">The browser sends a guess to the unlock function, which compares it on the server and returns a one-hour link only when the guess is right.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#c9bba8"/></marker><marker id="aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#f2b33d"/></marker></defs>
+<rect width="960" height="636" rx="16" fill="#231812"/>
+<path d="M120 80V616" stroke="#f3ece0" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+<path d="M360 80V616" stroke="#f3ece0" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+<path d="M600 80V616" stroke="#f3ece0" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+<path d="M840 80V616" stroke="#f3ece0" stroke-opacity="0.28" stroke-dasharray="3 4"/>
+<rect x="64" y="236" width="832" height="368" rx="8" fill="#f3ece0" fill-opacity="0.03" stroke="#f3ece0" stroke-opacity="0.3"/>
+<path d="M64 316H896" stroke="#f3ece0" stroke-opacity="0.3" stroke-dasharray="4 4"/>
+<path d="M122 124H358" fill="none" stroke="#c9bba8" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="240.0" y="115" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">sticker id + your guess</text>
+<path d="M362 164H598" fill="none" stroke="#c9bba8" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="480.0" y="155" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">look up the secret answer</text>
+<path d="M598 204H362" fill="none" stroke="#c9bba8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="480.0" y="195" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">answer (server only)</text>
+<text x="76" y="256" fill="#c9bba8" font-size="12.5" font-weight="700" text-anchor="start">If it is wrong</text>
+<path d="M358 292H122" fill="none" stroke="#c9bba8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="240.0" y="283" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">correct: false</text>
+<text x="76" y="336" fill="#f2b33d" font-size="12.5" font-weight="700" text-anchor="start">If it is right</text>
+<path d="M362 372H598" fill="none" stroke="#c9bba8" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="480.0" y="363" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">if signed in, add to Kept</text>
+<path d="M362 420H838" fill="none" stroke="#c9bba8" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="480" y="411" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">sign a link to the real image</text>
+<path d="M838 468H362" fill="none" stroke="#c9bba8" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<text x="480" y="459" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">signed link</text>
+<path d="M358 516H122" fill="none" stroke="#f2b33d" stroke-width="1.4" marker-end="url(#aa)"/>
+<text x="240.0" y="507" fill="#f2b33d" font-size="12.5" font-weight="400" text-anchor="middle">link that works for one hour</text>
+<path d="M122 572H838" fill="none" stroke="#c9bba8" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="240" y="563" fill="#f3ece0" font-size="12.5" font-weight="400" text-anchor="middle">download the real sticker</text>
+<rect x="40" y="28" width="160" height="56" rx="8" fill="#2f211a" stroke="#c9bba8" stroke-width="1"/><text x="120.0" y="52.5" fill="#f3ece0" font-size="15" font-weight="700" text-anchor="middle">Your browser</text><text x="120.0" y="70.5" fill="#c9bba8" font-size="12" font-weight="400" text-anchor="middle">sticker wall</text>
+<rect x="280" y="28" width="160" height="56" rx="8" fill="#2f211a" stroke="#f2b33d" stroke-width="1.8"/><text x="360.0" y="52.5" fill="#f2b33d" font-size="15" font-weight="700" text-anchor="middle">unlock function</text><text x="360.0" y="70.5" fill="#c9bba8" font-size="12" font-weight="400" text-anchor="middle">has the service key</text>
+<rect x="520" y="28" width="160" height="56" rx="8" fill="#2f211a" stroke="#c9bba8" stroke-width="1"/><text x="600.0" y="52.5" fill="#f3ece0" font-size="15" font-weight="700" text-anchor="middle">Database</text><text x="600.0" y="70.5" fill="#c9bba8" font-size="12" font-weight="400" text-anchor="middle">sticker_secrets</text>
+<rect x="760" y="28" width="160" height="56" rx="8" fill="#2f211a" stroke="#c9bba8" stroke-width="1"/><text x="840.0" y="52.5" fill="#f3ece0" font-size="15" font-weight="700" text-anchor="middle">Private storage</text><text x="840.0" y="70.5" fill="#c9bba8" font-size="12" font-weight="400" text-anchor="middle">"locked" bucket</text>
+</svg>

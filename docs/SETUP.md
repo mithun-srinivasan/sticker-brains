@@ -66,3 +66,22 @@ $env:SUPABASE_URL="https://<ref>.supabase.co"; $env:SUPABASE_SERVICE_ROLE_KEY="<
 2. In [Vercel](https://vercel.com), choose **Add New > Project** and import the repo.
 3. Add the environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 4. Deploy. Then put the Vercel address into Supabase's **Site URL** (step 2.4).
+
+## 6. Set up your own leaderboard (optional)
+
+The Puzzle Kadai page, and the visitor number on both pages, point to the original site's database. If you're
+running your own copy, give it its own:
+
+1. Create a **second** Supabase project, only for the campaign.
+2. Create its tables. Use the full path to this folder, and the new project's ref:
+
+   ```bash
+   npx supabase db push --workdir <full-path-to-repo>/campaign-db --remote=<campaign-project-ref> --dry-run
+   ```
+
+   Check that the `Target:` line names the new project, then run it again without `--dry-run`.
+3. In `src/campaign/leaderboard.ts`, change `URL_BASE` and `KEY` to the new project's URL and
+   **publishable** key. Never use the service role key here.
+4. Change the dates to suit you in `src/campaign/data.ts`, `src/campaign/dates.ts`,
+   `src/campaign/Campaign.tsx`, `src/App.tsx` and `shebuilds/index.html`. The database has them too, in the `games` table and in the end date inside
+   `save_wins`. Change those with a new migration.

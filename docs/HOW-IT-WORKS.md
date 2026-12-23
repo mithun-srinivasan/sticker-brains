@@ -4,18 +4,14 @@ A short tour you can use to explain the site to anyone.
 
 ## The pieces
 
-```
-  Browser (React app on Vercel)
-     │
-     ├── reads stickers ─────────────► Supabase database  (list of stickers)
-     ├── shows images ───────────────► Supabase storage   (the image files)
-     ├── signs in ───────────────────► Supabase auth      (Google login)
-     └── checks a riddle answer ─────► Supabase function  "unlock"
-```
+![Two pages on Vercel talk to two separate Supabase projects](images/architecture.svg)
 
-There are only two services. **Vercel** hosts the web page. **Supabase** does
+There are only two services. **Vercel** hosts the web pages. **Supabase** does
 everything else: the database, the image storage, the Google login and one
-small server function.
+small server function. Puzzle Kadai has its own Supabase project, so its
+database is separate from the sticker wall's.
+
+For the technical detail, see [Architecture](ARCHITECTURE.md).
 
 ## Browsing and downloading
 
@@ -50,6 +46,8 @@ runs on Supabase's servers with full access, compares the guess and:
 - if it's wrong, says "no";
 - if it's right, sends back a private link to the real sticker that stops
   working after one hour.
+
+![A guess goes to the unlock function, which returns a one-hour link only if it's right](images/riddle-unlock.svg)
 
 So nobody can peek at the answer or the real image by poking around in the
 browser. Answers ignore capitals, spaces and punctuation, and the poster can
@@ -123,5 +121,8 @@ determined could push it up. If it can't load, it stays hidden and the rest of t
 | Talking to Supabase | `src/lib/api.ts` |
 | Image resizing | `src/lib/images.ts` |
 | Gallery, sticker page, post form | `src/components/` |
+| Star button and visitor number | `src/components/Community.tsx` |
+| Puzzle Kadai page, games and dates | `src/campaign/` |
+| Leaderboard and visitor database | `campaign-db/supabase/migrations/` |
 | Kolam loop, logo and icons | `src/components/Kolam.tsx` |
 | Colours and layout | `src/styles.css` |

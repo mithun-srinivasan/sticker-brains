@@ -1,43 +1,109 @@
 # Sticker Brains
 
-Post your stickers. Download everyone else's. Some are locked behind a riddle.
+Post your stickers. Download everyone else's. Some are locked behind a riddle: solve it and the
+sticker is yours.
 
-- Browse and download without an account
+**[Open the sticker wall](https://sticker-brains.vercel.app)** ·
+**[Play Puzzle Kadai](https://sticker-brains.vercel.app/shebuilds/)** ·
+[Set up your own](docs/SETUP.md)
+
+[![The Puzzle Kadai page, with its start and end dates and the first few puzzles](docs/images/puzzle-kadai.png)](https://sticker-brains.vercel.app/shebuilds/)
+
+## What you can do
+
+**On the sticker wall**
+
+- Browse, search and download without an account
 - Sign in with Google to post stickers
 - Lock a sticker behind a riddle: people see a blurred preview until they solve it
-- Solve it and it's yours: solved stickers go to your **Kept** collection, on every device
-- Keep free stickers too, and download anything you've kept at any time
-- Search by name or tag, sort by newest or most downloaded
-- Three reports hide a sticker until it's reviewed
+- Find everything you've solved or saved under **Kept**, on every device
+- Report a sticker: three reports hide it until it's reviewed
 
-## Puzzle Kadai (until 1 January 2027)
+**At Puzzle Kadai** (20 December 2026 to 1 January 2027)
 
-A puzzle campaign for the SheBuilds Tamil Nadu community, at `/shebuilds/`: nine puzzles and three
-riddles, each with its own sticker. How it works, and how to change it, is in
-[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md#puzzle-kadai-the-campaign-page).
+- Play nine puzzles and three riddles made for the SheBuilds Tamil Nadu community
+- Win a sticker for each one
+- Join the leaderboard with just a nickname
 
-## Get started
+## How it fits together
+
+![Two pages on Vercel talk to two separate Supabase projects. The sticker wall uses Auth, Database, Storage and the unlock function. Puzzle Kadai uses five database functions in front of closed tables.](docs/images/architecture.svg)
+
+There's no server to look after. Vercel hosts two web pages, and Supabase does the rest. The campaign has
+its own Supabase project, so its database is separate from the sticker wall's. The visitor count at the
+bottom of both pages lives there too.
+
+## How a riddle stays secret
+
+![The browser sends a guess to the unlock function. The function compares it with the secret answer on the server. A wrong guess gets "correct: false". A right one gets a link to the real sticker that works for one hour.](docs/images/riddle-unlock.svg)
+
+The browser is never told the answer. Until you solve the riddle, all it has is a small blurred
+copy of the image. The real one sits in private storage.
+
+Puzzle Kadai is different: its games run in the browser, so their answers can be found in the page's code.
+That's fine for a fun leaderboard, but don't base real prizes on it.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.18 or newer, and a free [Supabase](https://supabase.com) project
+for the sticker wall. [docs/SETUP.md](docs/SETUP.md) walks you through creating one.
 
 ```bash
-cp .env.example .env    # add your Supabase URL and anon key
+git clone https://github.com/mithun-srinivasan/sticker-brains.git
+cd sticker-brains
 npm install
+cp .env.example .env    # add your Supabase URL and anon key
 npm run dev
 ```
 
-- **[docs/SETUP.md](docs/SETUP.md)**: putting it online, step by step
-- **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)**: how it works, in plain language
+Then open `http://localhost:5173` for the wall, or `http://localhost:5173/shebuilds/` for Puzzle Kadai.
 
-## Design
+> [!IMPORTANT]
+> The Puzzle Kadai page always uses the **live** leaderboard, even on your computer. Don't join it with test
+> names. If you're making your own copy, [set up your own leaderboard](docs/SETUP.md#6-set-up-your-own-leaderboard-optional) first.
 
-The look is a kolam doorstep: a dark wet-earth background, a rice-flour dot grid, and turmeric yellow
-for actions. A riddle sticker sits inside an open kolam loop, and solving it draws the loop shut.
-Product notes for designers and design tools are in [PRODUCT.md](PRODUCT.md).
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Runs the site on your computer and reloads as you edit |
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Serves that build, to check it before publishing |
+| `npm test` | Tests the riddle answer checker |
+| `npm run seed` | Adds the starter stickers ([needs a secret key](docs/SETUP.md#4-add-the-starter-stickers-optional)) |
 
-## Stack
+## Find your way around
 
-React, TypeScript and Vite on Vercel. Supabase for the database, storage, Google login and
-the riddle checker.
+```text
+index.html               the sticker wall page
+shebuilds/index.html     the Puzzle Kadai page
+src/
+  App.tsx                the sticker wall
+  components/            gallery, sticker window, post form, star button and visitor count
+  lib/                   talking to Supabase, sign-in, image resizing
+  campaign/              Puzzle Kadai: games, dates, leaderboard
+supabase/                sticker wall database, and the unlock function
+campaign-db/             leaderboard and visitor count database
+scripts/                 starter stickers and campaign artwork
+docs/                    the guides below
+```
+
+## Read more
+
+| Guide | Read it to |
+| --- | --- |
+| [How it works](docs/HOW-IT-WORKS.md) | Understand or explain the site in plain language |
+| [Architecture](docs/ARCHITECTURE.md) | See the data, the security rules and each flow in detail |
+| [Setup](docs/SETUP.md) | Put your own copy online |
+| [Design](DESIGN.md) | Match the colours, type and kolam look |
+| [Product](PRODUCT.md) | Know who it's for and what it should feel like |
+
+## Built with
+
+React 18, TypeScript and Vite, hosted on Vercel. Supabase provides the Postgres database, file storage,
+Google sign-in and the riddle checker.
+
+If you enjoyed it, [star the repo](https://github.com/mithun-srinivasan/sticker-brains). It helps other
+people find it.
 
 ## License
 
-MIT
+[MIT](LICENSE)
