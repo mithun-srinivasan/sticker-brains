@@ -172,6 +172,24 @@ Wet earth, rice flour and turmeric, with kumkum red kept for things that went wr
 
 Puzzle Kadai does this for SheBuilds Tamil Nadu: cream (#f8f0e0) ground, maroon (#981020) headings, coral (#f87868) buttons, 2px dark (#14100e) outlines, hard shadows and Space Grotesk, with Mukta Malar for Tamil. Their logo is used unchanged, on cream.
 
+## Logo
+
+The full logo is the kolam knot with the name beside it. The files are in `public/brand/`, with the lettering saved as shapes, so no font is needed.
+
+| Use | File |
+| --- | --- |
+| On a light background | `logo-on-light.svg` |
+| On a dark background | `logo-on-dark.svg` |
+| One-colour printing | `logo-one-colour.svg` |
+| Knot only, 32px and up, where the name is already nearby | `mark-on-light.svg`, `mark-on-dark.svg`, `mark-one-colour.svg` |
+| Below 32px, and app icons | `public/favicon.svg`, a simpler drawing made for small sizes |
+| Link previews | `public/link-preview.png` |
+
+- Use the full logo the first time people meet the product: the site header, the README, posters and link previews.
+- Keep clear space around it of at least a quarter of the knot's height.
+- Don't recolour, stretch or tilt it, or add effects.
+- The site header draws the same knot in `src/components/Kolam.tsx`. If it changes, change these files too.
+
 ## Typography
 
 **Display Font:** Baloo Thambi 2 (with Mukta Malar, system-ui)

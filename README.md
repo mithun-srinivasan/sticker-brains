@@ -1,12 +1,22 @@
-# Sticker Brains
+<div align="center">
 
-Post your stickers. Download everyone else's. Some are locked behind a riddle: solve it and the
-sticker is yours.
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo-on-dark.svg">
+    <img src="public/brand/logo-on-light.svg" width="417" alt="Sticker Brains">
+  </picture>
+</h1>
 
-**[Open the sticker wall](https://sticker-brains.vercel.app)** ·
-[Set up your own](docs/SETUP.md)
+**Stickers you earn. Solve the riddle, keep the sticker.**
+
+[Open the site](https://sticker-brains.vercel.app) · [How it works](docs/HOW-IT-WORKS.md) · [Architecture](docs/ARCHITECTURE.md) · [Set up your own](docs/SETUP.md)
+
+</div>
 
 [![The Sticker Brains wall, with search, filters and the line "Stickers you earn. Solve the riddle, keep the sticker."](docs/images/sticker-wall.png)](https://sticker-brains.vercel.app)
+
+Sticker Brains is a shared sticker wall. Post your own stickers, download everyone else's, and unlock the
+ones hidden behind a riddle.
 
 ## What you can do
 
@@ -86,6 +96,7 @@ src/
   campaign/              Puzzle Kadai: games, dates, leaderboard
 supabase/                sticker wall database, and the unlock function
 campaign-db/             leaderboard and visitor count database
+public/brand/            logo files
 scripts/                 starter stickers and campaign artwork
 docs/                    the guides below
 ```
@@ -97,7 +108,7 @@ docs/                    the guides below
 | [How it works](docs/HOW-IT-WORKS.md) | Understand or explain the site in plain language |
 | [Architecture](docs/ARCHITECTURE.md) | See the data, the security rules and each flow in detail |
 | [Setup](docs/SETUP.md) | Put your own copy online |
-| [Design](DESIGN.md) | Match the colours, type and kolam look |
+| [Design](DESIGN.md) | Match the colours, type and kolam look, and use the logo |
 | [Product](PRODUCT.md) | Know who it's for and what it should feel like |
 
 ## Built with
