@@ -183,6 +183,7 @@ The full logo is the kolam knot with the name beside it. The files are in `publi
 | One-colour printing | `logo-one-colour.svg` |
 | Knot only, 32px and up, where the name is already nearby | `mark-on-light.svg`, `mark-on-dark.svg`, `mark-one-colour.svg` |
 | Below 32px, and app icons | `public/favicon.svg`, a simpler drawing made for small sizes |
+| Profile pictures, such as a GitHub organization | `profile-picture.png` |
 | Link previews | `public/link-preview.png` |
 
 - Use the full logo the first time people meet the product: the site header, the README, posters and link previews.
