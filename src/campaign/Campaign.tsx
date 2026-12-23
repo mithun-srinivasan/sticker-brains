@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon, KolamRing, Knot } from "../components/Kolam";
+import { Community, StarButton } from "../components/Community";
 import { Modal } from "../components/Modal";
 import { Board } from "./Board";
 import { challenges, opensAt, type Challenge } from "./data";
@@ -68,12 +69,14 @@ export function Campaign() {
           <span aria-hidden />
           <a className="logo" href="/" aria-label="Sticker Brains home"><Knot /><span>Sticker Brains</span></a>
         </div>
+        <div className="bar-actions"><StarButton /></div>
       </header>
 
       <main className="mat">
         <section className="mela">
           <div>
             <h1>Puzzle Kadai</h1>
+            <p className="mela-sub">A fun year-end activity</p>
             <p className="mela-lede">
               A little puzzle shop for the <a href={COMMUNITY}>SheBuilds Tamil Nadu</a> community. Nine silly puzzles, three sillier
               riddles. Solve one, win a sticker for your WhatsApp.
@@ -93,7 +96,9 @@ export function Campaign() {
               )}
             </div>
             <p className="mela-time">
-              {left ? <><strong>{left}.</strong> Ends 1 January 2027, 11:59 PM.</> : "Puzzle Kadai has ended, but you can still play everything for fun."}
+              <span className="mela-dates"><strong>Starts:</strong> 20 December 2026</span>
+              <span className="mela-dates"><strong>Ends:</strong> 1 January 2027, 11:59 PM</span>
+              {left ? <strong>{left}.</strong> : "Puzzle Kadai has ended, but you can still play everything for fun."}
             </p>
           </div>
           <div className="mela-art" aria-hidden>
@@ -126,6 +131,7 @@ export function Campaign() {
       </main>
 
       <footer className="foot">
+        <Community />
         <p>
           There's no sign-in. Your wins are saved in this browser, and on the leaderboard if you join it. Enjoyed this?{" "}
           <a href={`${COMMUNITY}#join`}>Join SheBuilds Tamil Nadu</a> or <a href="/">post a riddle sticker of your own</a>.

@@ -5,6 +5,7 @@ import { configured } from "./lib/supabase";
 import { Gallery } from "./components/Gallery";
 import { StickerDialog } from "./components/StickerDialog";
 import { PostDialog } from "./components/PostDialog";
+import { Community, StarButton } from "./components/Community";
 import { Icon, Knot } from "./components/Kolam";
 import { allSolved } from "./lib/solved";
 import { ENDS, now } from "./campaign/dates";
@@ -129,6 +130,7 @@ export default function App() {
           />
         </label>
         <div className="bar-actions">
+          <StarButton />
           {user && (
             <button className="btn btn-quiet kept-count" aria-pressed={filter === "kept"} onClick={() => setFilter("kept")}>
               <Icon name="kept" />Kept <span className="num">{kept.size}</span>
@@ -218,6 +220,7 @@ export default function App() {
       </main>
 
       <footer className="foot">
+        <Community />
         <p>
           Post stickers you made or have the right to share. Anything hateful, sexual, or targeting a real person
           gets removed. Three reports hide a sticker until it's reviewed.

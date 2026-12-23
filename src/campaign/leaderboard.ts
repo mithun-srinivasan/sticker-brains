@@ -1,5 +1,5 @@
 // Talks to the Puzzle Kadai leaderboard, which has its own Supabase project.
-// Both values are public by design: the database only lets them call four functions.
+// Both values are public by design: the database only lets them call five functions.
 const URL_BASE = "https://ryzuncibybgahsrkoutt.supabase.co";
 const KEY = "sb_publishable_C3NEVVtb7d2x55AQ8wgkcQ_jn6uAk4E";
 
@@ -24,6 +24,8 @@ export const saveWins = (p: Player, wins: string[]) => call<string[]>("save_wins
 export const leaderboard = (id?: string) => call<Row[]>("leaderboard", { p_player: id ?? null });
 export const leave = (id: string) => call<void>("leave", { p_player: id });
 export const getPlayer = (id: string) => call<{ nickname: string; wins: string[] }[]>("get_player", { p_player: id }).then((r) => r[0]);
+// The visitor total for both pages; true also counts this browser as a new visitor.
+export const visit = (isNew: boolean) => call<number>("visit", { p_new: isNew });
 
 const STORE = "sticker-brains:moolai-player";
 

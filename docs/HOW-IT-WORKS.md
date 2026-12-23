@@ -80,8 +80,8 @@ The leaderboard is optional and has **its own Supabase project** (`puzzle kadai`
 sticker wall. Joining takes a nickname, with no login. The browser makes a private ID that works like
 a password, and the "private link" carries it to another phone.
 
-- The tables are closed to the public. The page can only use four functions: save wins, open your
-  wins, show the top 20, and leave.
+- The tables are closed to the public. The page can only use five functions: save wins, open your
+  wins, show the top 20, leave, and count a visit.
 - The database ignores games that haven't opened yet, and stops counting wins when the campaign ends.
 - **To remove a rude nickname:** open the `puzzle kadai` project in Supabase, go to **Table Editor >
   players** and set `hidden` to `true`.
@@ -97,6 +97,13 @@ a password, and the "private link" carries it to another phone.
 
 The words and dates are in `src/campaign/data.ts`, the games in `src/campaign/puzzles.tsx`, and the
 sticker drawings in `scripts/campaign-stickers.mjs`.
+
+## The visitor number
+
+Both pages show one visitor total at the bottom. Each browser is counted once, so the same person on a
+phone and a laptop counts as two. Only the total is stored, in the `visitors` table of the
+`puzzle kadai` project, and nothing about who visited. It's a fun number, not proper analytics: someone
+determined could push it up. If it can't load, it stays hidden and the rest of the page works as usual.
 
 ## Keeping it clean
 
